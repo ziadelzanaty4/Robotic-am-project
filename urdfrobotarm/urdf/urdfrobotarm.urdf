@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="urdfrobotarm">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.000840177501077677 -9.82447745379034E-09 0.022172820171261"
+        rpy="0 0 0" />
+      <mass
+        value="0.122567775143857" />
+      <inertia
+        ixx="0.000165805854749018"
+        ixy="4.93559443654299E-11"
+        ixz="5.07319237070126E-06"
+        iyy="0.000174779211906383"
+        iyz="-1.00710473497418E-11"
+        izz="0.000265756362362377" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="link1">
+    <inertial>
+      <origin
+        xyz="0.00873752645721937 -0.00165731711620865 0.023131978663159"
+        rpy="0 0 0" />
+      <mass
+        value="0.108259362096503" />
+      <inertia
+        ixx="9.8398945377071E-05"
+        ixy="-1.66333285840081E-05"
+        ixz="-1.62349915079191E-05"
+        iyy="9.72338663531006E-05"
+        iyz="-3.73353694944318E-06"
+        izz="8.85389438111788E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint1"
+    type="revolute">
+    <origin
+      xyz="0 0 0.0559999999999999"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link2">
+    <inertial>
+      <origin
+        xyz="-0.00567579702698595 0.00425643243334273 0.0599979902947498"
+        rpy="0 0 0" />
+      <mass
+        value="0.0829218960315538" />
+      <inertia
+        ixx="0.000137549941948712"
+        ixy="-3.11282541320467E-06"
+        ixz="6.43551684118813E-07"
+        iyy="0.000136626883486546"
+        iyz="7.4577122445877E-07"
+        izz="1.19919193464654E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint2"
+    type="revolute">
+    <origin
+      xyz="0.0112543947350349 0.00840307457470679 0.0402799999999931"
+      rpy="0 0 0" />
+    <parent
+      link="link1" />
+    <child
+      link="link2" />
+    <axis
+      xyz="0.757188663932208 -0.653196239435407 0" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link3">
+    <inertial>
+      <origin
+        xyz="0.0350631939610668 0.0259500021037982 0.0003369865922489"
+        rpy="0 0 0" />
+      <mass
+        value="0.0592778695756117" />
+      <inertia
+        ixx="4.4258031601545E-05"
+        ixy="-2.80123484541966E-05"
+        ixz="-2.38124151810897E-07"
+        iyy="3.42960858804446E-05"
+        iyz="-2.86130212627678E-07"
+        izz="6.38592254057013E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint3"
+    type="revolute">
+    <origin
+      xyz="-0.00290458208988797 0.00122579298495529 0.11999608674648"
+      rpy="0 0 0" />
+    <parent
+      link="link2" />
+    <child
+      link="link3" />
+    <axis
+      xyz="0.757188663932208 -0.653196239435407 0" />
+    <limit
+      lower="0"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link4">
+    <inertial>
+      <origin
+        xyz="0.00906744006045201 0.0193290883936608 0.00538743206318881"
+        rpy="0 0 0" />
+      <mass
+        value="0.0202258215946895" />
+      <inertia
+        ixx="5.44439855572355E-06"
+        ixy="-1.49043748630378E-06"
+        ixz="-5.03065252212258E-08"
+        iyy="3.97598718739452E-06"
+        iyz="1.57100420453412E-08"
+        izz="4.71469325514129E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint4"
+    type="revolute">
+    <origin
+      xyz="0.0655885190373487 0.0618847455918419 0.00607902406007188"
+      rpy="0 0 0" />
+    <parent
+      link="link3" />
+    <child
+      link="link4" />
+    <axis
+      xyz="0.653171620039552 0.757160124993549 0.0086821595620609" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="gripperbase">
+    <inertial>
+      <origin
+        xyz="0.0208240428207295 0.0155024066842424 0.00457445169613768"
+        rpy="0 0 0" />
+      <mass
+        value="0.0207186005695468" />
+      <inertia
+        ixx="4.74866585562401E-06"
+        ixy="-2.96318459481307E-06"
+        ixz="-9.66753936071447E-07"
+        iyy="8.68043488406481E-06"
+        iyz="-6.79683006946551E-07"
+        izz="1.18673673232789E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/gripperbase.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/gripperbase.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint5"
+    type="revolute">
+    <origin
+      xyz="0.00581829413702883 0.0299145127983906 0.0057104620985774"
+      rpy="0 0 0" />
+    <parent
+      link="link4" />
+    <child
+      link="gripperbase" />
+    <axis
+      xyz="-0.756990200935472 0.652662994495844 0.0315729520854729" />
+    <limit
+      lower="-1.57"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="gear1">
+    <inertial>
+      <origin
+        xyz="0.0155711627633057 0.0053394616611393 0.000447601682516563"
+        rpy="0 0 0" />
+      <mass
+        value="0.0115803297323738" />
+      <inertia
+        ixx="1.09647625253961E-06"
+        ixy="-2.49226759425099E-07"
+        ixz="9.71237774087112E-08"
+        iyy="1.47574610659062E-06"
+        iyz="4.5489806610345E-08"
+        izz="2.40649258368086E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/gear1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/gear1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_gear1"
+    type="revolute">
+    <origin
+      xyz="0.040265 0.0167 0.012099"
+      rpy="0 0 0" />
+    <parent
+      link="gripperbase" />
+    <child
+      link="gear1" />
+    <axis
+      xyz="-0.06775 -0.030338 -0.99724" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="gear2">
+    <inertial>
+      <origin
+        xyz="0.0015231545431259 0.0159782816576288 0.00238193521058871"
+        rpy="0 0 0" />
+      <mass
+        value="0.0115803295579695" />
+      <inertia
+        ixx="1.50700167250271E-06"
+        ixy="-1.07082849892967E-07"
+        ixz="6.49093241841294E-08"
+        iyy="1.063120207844E-06"
+        iyz="4.83857305915537E-08"
+        izz="2.40859306023707E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/gear2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/gear2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gear2_joint"
+    type="revolute">
+    <origin
+      xyz="0.019814 0.034217 0.011652"
+      rpy="0 0 0" />
+    <parent
+      link="gripperbase" />
+    <child
+      link="gear2" />
+    <axis
+      xyz="0.06775 0.030338 0.99724" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="joint_gear1"
+      multiplier="1"
+      offset="0" />
+  </joint>
+  <link
+    name="pin1">
+    <inertial>
+      <origin
+        xyz="0.0155074251599026 -0.00166270997912621 0.0010025769020332"
+        rpy="0 0 0" />
+      <mass
+        value="0.0010567457674086" />
+      <inertia
+        ixx="6.97702951752908E-09"
+        ixy="1.48252382192046E-08"
+        ixz="8.66140245507724E-09"
+        iyy="1.37508033668199E-07"
+        iyz="-8.97737619146828E-10"
+        izz="1.40544824195008E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/pin1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/pin1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="pin1_joint"
+    type="revolute">
+    <origin
+      xyz="0.046443 0.037613 0.0097392"
+      rpy="0 0 0" />
+    <parent
+      link="gripperbase" />
+    <child
+      link="pin1" />
+    <axis
+      xyz="0.70214 -0.71134 -0.031558" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="joint_gear1"
+      multiplier="-1"
+      offset="0" />
+  </joint>
+  <link
+    name="pin2">
+    <inertial>
+      <origin
+        xyz="-0.00544332433733119 0.0145217616705213 0.00193356099815345"
+        rpy="0 0 0" />
+      <mass
+        value="0.00105674576740861" />
+      <inertia
+        ixx="1.21764353722407E-07"
+        ixy="4.51394385945446E-08"
+        ixz="-5.92030508636963E-11"
+        iyy="2.21723403177803E-08"
+        iyz="5.51514480381471E-10"
+        izz="1.41093193340551E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/pin2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://urdfrobotarm/meshes/pin2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="pin2_joint"
+    type="revolute">
+    <origin
+      xyz="0.038873 0.044139 0.010055"
+      rpy="0 0 0" />
+    <parent
+      link="gripperbase" />
+    <child
+      link="pin2" />
+    <axis
+      xyz="0.70214 -0.71134 -0.031558" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <mimic
+      joint="gear2_joint"
+      multiplier="-1"
+      offset="0" />
+  </joint>
+</robot>
