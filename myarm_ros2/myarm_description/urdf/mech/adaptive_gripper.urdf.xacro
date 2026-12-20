@@ -1,0 +1,244 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"
+       name="adaptive_gripper">
+
+  <xacro:property name="grip_min" value="-0.275"/>  <!-- fingertips touch (rad) -->
+  <xacro:property name="grip_max" value="0.7"/>     <!-- wide open (rad); 0 = CAD pose -->
+
+  <xacro:macro name="adaptive_gripper" params="parent prefix *origin">
+
+    <!-- ===================================================== -->
+    <!-- GRIPPER BASE                                          -->
+    <!-- ===================================================== -->
+
+    <link name="${prefix}gripperbase">
+      <inertial>
+        <origin xyz="0.0220017546445367 0.0137804543140096 0.00457307531033491" rpy="0 0 0"/>
+        <mass value="0.0160609355527764"/>
+        <inertia ixx="3.33303630936325E-06" ixy="-2.02352685582402E-06" ixz="-7.89027413054759E-07"
+                 iyy="7.07702533776621E-06" iyz="-4.64837168784419E-07" izz="9.1996064408878E-06"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://myarm_description/meshes/gripperbase.STL"/>
+        </geometry>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://myarm_description/meshes/gripperbase.STL"/>
+        </geometry>
+      </collision>
+
+    </link>
+
+
+    <!-- ===================================================== -->
+    <!-- FIXED MOUNT TO ROBOT FLANGE                           -->
+    <!-- ===================================================== -->
+
+    <joint name="${prefix}gripper_mount_joint" type="fixed">
+
+      <parent link="${prefix}${parent}"/>
+      <child link="${prefix}gripperbase"/>
+
+      <xacro:insert_block name="origin"/>
+
+    </joint>
+
+
+    <!-- ===== SIDE 1: gear+arm, finger (elbow joint), rod (pin1) ===== -->
+    <link name="${prefix}gear1">
+      <inertial>
+        <origin xyz="0.00483489708 0.00330081819 0.00328862377" rpy="0 0 0"/>
+        <mass value="0.00877059532"/>
+        <inertia ixx="5.693808e-07" ixy="-3.850942e-07" ixz="7.700667e-08" iyy="1.112886e-06" iyz="3.741863e-08" izz="1.523415e-06"/>
+      </inertial>
+      <visual>
+        <origin xyz="-0 -0 -0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://myarm_description/meshes/gear1_arm.STL"/></geometry>
+      <material name="${prefix}gear1_mat"><color rgba="0.937254901960784 0.364705882352941 0.698039215686274 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="-0 -0 -0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://myarm_description/meshes/gear1_arm.STL"/></geometry>
+      </collision>
+    </link>
+    <!-- MASTER joint: -0.275 = fingertips touch, 0 = CAD pose, 0.7 = wide open -->
+    <joint name="${prefix}gripper_controller" type="revolute">
+      <parent link="${prefix}gripperbase"/>
+      <child link="${prefix}gear1"/>
+      <origin xyz="0.041476 0.013414 0.012097" rpy="0 0 0"/>
+      <axis xyz="-0.069998 -0.024851 -0.99724"/>
+      <limit lower="${grip_min}" upper="${grip_max}" effort="1.0" velocity="1.0"/>
+    </joint>
+    <link name="${prefix}finger1">
+      <inertial>
+        <origin xyz="0.0120709698 0.0215331536 -0.00138686715" rpy="0 0 0"/>
+        <mass value="0.00343397995"/>
+        <inertia ixx="6.968900e-07" ixy="-4.324445e-07" ixz="3.262118e-08" iyy="3.262752e-07" iyz="4.734504e-08" izz="1.004636e-06"/>
+      </inertial>
+      <visual>
+        <origin xyz="-0.02655 -0.01483 0.00579" rpy="0 0 0"/>
+        <geometry><mesh filename="package://myarm_description/meshes/gear1_finger.STL"/></geometry>
+      <material name="${prefix}finger1_mat"><color rgba="0.937254901960784 0.364705882352941 0.698039215686274 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="-0.02655 -0.01483 0.00579" rpy="0 0 0"/>
+        <geometry><mesh filename="package://myarm_description/meshes/gear1_finger.STL"/></geometry>
+      </collision>
+    </link>
+    <!-- finger swings on the arm elbow so the jaws stay parallel -->
+    <joint name="${prefix}finger1_joint" type="revolute">
+      <parent link="${prefix}gear1"/>
+      <child link="${prefix}finger1"/>
+      <origin xyz="0.02655 0.01483 -0.00579" rpy="0 0 0"/>
+      <axis xyz="0.069998 0.024851 0.99724"/>
+      <limit lower="-1.0" upper="1.0" effort="1.0" velocity="1.0"/>
+      <mimic joint="${prefix}gripper_controller" multiplier="1.0043" offset="0"/>
+    </joint>
+    <!-- ===== SIDE 2: gear+arm, finger (elbow joint), rod (pin2) ===== -->
+    <link name="${prefix}gear2">
+      <inertial>
+        <origin xyz="0.00303568951 0.00503211374 0.0046753717" rpy="0 0 0"/>
+        <mass value="0.00877059531"/>
+        <inertia ixx="1.191325e-06" ixy="-3.170158e-07" ixz="3.165475e-08" iyy="4.880272e-07" iyz="4.821130e-08" izz="1.526329e-06"/>
+      </inertial>
+      <visual>
+        <origin xyz="-0 -0 -0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://myarm_description/meshes/gear2_arm.STL"/></geometry>
+      <material name="${prefix}gear2_mat"><color rgba="1 0.929411764705882 0 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="-0 -0 -0" rpy="0 0 0"/>
+        <geometry><mesh filename="package://myarm_description/meshes/gear2_arm.STL"/></geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}gear2_joint" type="revolute">
+      <parent link="${prefix}gripperbase"/>
+      <child link="${prefix}gear2"/>
+      <origin xyz="0.022498 0.032517 0.011649" rpy="0 0 0"/>
+      <axis xyz="0.069998 0.024851 0.99724"/>
+      <limit lower="${grip_min}" upper="${grip_max}" effort="1.0" velocity="1.0"/>
+      <mimic joint="${prefix}gripper_controller" multiplier="1" offset="0"/>
+    </joint>
+    <link name="${prefix}finger2">
+      <inertial>
+        <origin xyz="0.0213744151 0.0123162679 -0.00181033596" rpy="0 0 0"/>
+        <mass value="0.00343397994"/>
+        <inertia ixx="3.378371e-07" ixy="-4.360225e-07" ixz="5.791293e-08" iyy="6.868857e-07" iyz="3.860991e-08" izz="1.003079e-06"/>
+      </inertial>
+      <visual>
+        <origin xyz="-0.01172 -0.02826 0.00378" rpy="0 0 0"/>
+        <geometry><mesh filename="package://myarm_description/meshes/gear2_finger.STL"/></geometry>
+      <material name="${prefix}finger2_mat"><color rgba="1 0.929411764705882 0 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="-0.01172 -0.02826 0.00378" rpy="0 0 0"/>
+        <geometry><mesh filename="package://myarm_description/meshes/gear2_finger.STL"/></geometry>
+      </collision>
+    </link>
+    <!-- finger swings on the arm elbow so the jaws stay parallel -->
+    <joint name="${prefix}finger2_joint" type="revolute">
+      <parent link="${prefix}gear2"/>
+      <child link="${prefix}finger2"/>
+      <origin xyz="0.01172 0.02826 -0.00378" rpy="0 0 0"/>
+      <axis xyz="-0.069998 -0.024851 -0.99724"/>
+      <limit lower="-1.0" upper="1.0" effort="1.0" velocity="1.0"/>
+      <mimic joint="${prefix}gripper_controller" multiplier="0.9793" offset="0"/>
+    </joint>
+    <link name="${prefix}pin1">
+
+      <inertial>
+        <origin xyz="0.0136809089165113
+                     0.00750641278638442
+                     0.000858194791111599"
+                rpy="0 0 0"/>
+
+        <mass value="0.000819182765433032"/>
+
+        <inertia
+          ixx="2.83687199686235E-08"
+          ixy="-4.37878718342167E-08"
+          ixz="6.77782254541644E-09"
+          iyy="8.37684711956313E-08"
+          iyz="3.71189282881636E-09"
+          izz="1.08816209906087E-07"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://myarm_description/meshes/pin1.STL"/>
+        </geometry>
+        <material name="${prefix}pin1_mat"><color rgba="1 0.929411764705882 0 1"/></material>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://myarm_description/meshes/pin1.STL"/>
+        </geometry>
+      </collision>
+
+    </link>
+    <!-- Pin 1: hinged on the base, far end sits in the finger hole -->
+    <joint name="${prefix}pin1_joint" type="revolute">
+      <parent link="${prefix}gripperbase"/>
+      <child link="${prefix}pin1"/>
+      <origin xyz="0.049314 0.033763 0.009736" rpy="0 0 0"/>
+      <axis xyz="-0.069998 -0.024851 -0.99724"/>
+      <limit lower="-1.0" upper="1.0" effort="1.0" velocity="1.0"/>
+      <mimic joint="${prefix}gripper_controller" multiplier="0.9903" offset="0"/>
+    </joint>
+    <link name="${prefix}pin2">
+
+      <inertial>
+        <origin xyz="0.00631072044065795
+                     0.0142466350354244
+                     0.00120755856512988"
+                rpy="0 0 0"/>
+
+        <mass value="0.000819182765433028"/>
+
+        <inertia
+          ixx="9.13752815401104E-08"
+          ixy="-3.79914014918065E-08"
+          ixz="2.21082804718428E-09"
+          iyy="2.04705119457706E-08"
+          iyz="4.88238702088551E-09"
+          izz="1.09107607584456E-07"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://myarm_description/meshes/pin2.STL"/>
+        </geometry>
+        <material name="${prefix}pin2_mat"><color rgba="1 0.929411764705882 0 1"/></material>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://myarm_description/meshes/pin2.STL"/>
+        </geometry>
+      </collision>
+
+    </link>
+    <!-- Pin 2: hinged on the base, far end sits in the finger hole -->
+    <joint name="${prefix}pin2_joint" type="revolute">
+      <parent link="${prefix}gripperbase"/>
+      <child link="${prefix}pin2"/>
+      <origin xyz="0.042292 0.040876 0.010052" rpy="0 0 0"/>
+      <axis xyz="0.069998 0.024851 0.99724"/>
+      <limit lower="-1.0" upper="1.0" effort="1.0" velocity="1.0"/>
+      <mimic joint="${prefix}gripper_controller" multiplier="1.0003" offset="0"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

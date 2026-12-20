@@ -1,0 +1,26 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: world
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+    - Class: moveit_rviz_plugin/MotionPlanning
+      Name: MotionPlanning
+      Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Pen path / paper / pen holder
+      Enabled: true
+      Topic:
+        Value: /pen_path
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.9
+      Focal Point: {X: 0.2, Y: 0.05, Z: 0.05}
+      Pitch: 0.6
+      Yaw: 3.3

@@ -1,0 +1,120 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+<xacro:property name="joint_effort" value="56.0"/>
+<xacro:property name="joint_velocity" value="2.792527"/>
+<!--
+ 4 visual links, simplified to resemble the reference arm:
+       base + lower arm + upper arm + wrist/end section 
+-->
+<xacro:macro name="myarm_280_arm" params="base_link flange_link prefix *origin">
+<!-- 1: Base -->
+<link name="${prefix}link1">
+<visual>
+<geometry>
+<mesh filename="file://$(find myarm_description)/meshes/myarm_280/visual/link1.dae"/>
+</geometry>
+<origin xyz="0 0 0" rpy="0 0 ${-pi/2}"/>
+</visual>
+<collision>
+<geometry>
+<box size="0.08 0.12 0.075"/>
+</geometry>
+<origin xyz="0 -0.01 0.034" rpy="0 0 0"/>
+</collision>
+</link>
+<!-- 2: Lower long arm -->
+<link name="${prefix}link2">
+<visual>
+<geometry>
+<mesh filename="file://$(find myarm_description)/meshes/myarm_280/visual/link2.dae"/>
+</geometry>
+<origin xyz="0 0 -0.06096" rpy="0 0 ${-pi/2}"/>
+</visual>
+<collision>
+<geometry>
+<cylinder radius="0.025" length="0.15"/>
+</geometry>
+<origin xyz="0 0 -0.02" rpy="0 0 ${-pi/2}"/>
+</collision>
+</link>
+<!--
+ 3: Upper long arm.
+         link3 + link4 geometry is displayed as one visual link. 
+-->
+<link name="${prefix}link3">
+<visual>
+<geometry>
+<mesh filename="file://$(find myarm_description)/meshes/myarm_280/visual/link3.dae"/>
+</geometry>
+<origin xyz="0 0 0.03256" rpy="0 ${-pi/2} 0"/>
+</visual>
+<visual>
+<geometry>
+<mesh filename="file://$(find myarm_description)/meshes/myarm_280/visual/link4.dae"/>
+</geometry>
+<origin xyz="-0.1104 0 0.03256" rpy="0 ${-pi/2} 0"/>
+</visual>
+<collision>
+<geometry>
+<cylinder radius="0.025" length="0.22"/>
+</geometry>
+<origin xyz="-0.055 0 0.06" rpy="0 ${-pi/2} 0"/>
+</collision>
+</link>
+<!--
+ 4: Compact wrist/end section.
+         link5 + link6 + flange geometry is displayed as one visual link. 
+-->
+<link name="${prefix}${flange_link}">
+<visual>
+<geometry>
+<mesh filename="file://$(find myarm_description)/meshes/myarm_280/visual/link5.dae"/>
+</geometry>
+<origin xyz="0 0 -0.03356" rpy="${-pi/2} 0 0"/>
+</visual>
+<visual>
+<geometry>
+<mesh filename="file://$(find myarm_description)/meshes/myarm_280/visual/link6.dae"/>
+</geometry>
+<origin xyz="0 -0.07318 -0.038" rpy="0 0 0"/>
+</visual>
+<visual>
+<geometry>
+<mesh filename="file://$(find myarm_description)/meshes/myarm_280/visual/link7.dae"/>
+</geometry>
+<origin xyz="0 -0.02758 -0.050" rpy="0 0 0"/>
+</visual>
+<collision>
+<geometry>
+<cylinder radius="0.025" length="0.10"/>
+</geometry>
+<origin xyz="0 -0.035 0" rpy="${-pi/2} 0 0"/>
+</collision>
+</link>
+<joint name="${prefix}${base_link}_to_${prefix}link1" type="fixed">
+<parent link="${prefix}${base_link}"/>
+<child link="${prefix}link1"/>
+<xacro:insert_block name="origin"/>
+</joint>
+<joint name="${prefix}link1_to_${prefix}link2" type="revolute">
+<axis xyz="0 0 1"/>
+<limit effort="${joint_effort}" lower="-2.879793" upper="2.879793" velocity="${joint_velocity}"/>
+<parent link="${prefix}link1"/>
+<child link="${prefix}link2"/>
+<origin xyz="0 0 0.13156" rpy="0 0 ${pi/2}"/>
+</joint>
+<joint name="${prefix}link2_to_${prefix}link3" type="revolute">
+<axis xyz="0 0 1"/>
+<limit effort="${joint_effort}" lower="-2.879793" upper="2.879793" velocity="${joint_velocity}"/>
+<parent link="${prefix}link2"/>
+<child link="${prefix}link3"/>
+<origin xyz="0 0 -0.001" rpy="0 ${pi/2} ${-pi/2}"/>
+</joint>
+<joint name="${prefix}link3_to_${prefix}${flange_link}" type="revolute">
+<axis xyz="0 0 1"/>
+<limit effort="${joint_effort}" lower="-3.05" upper="3.05" velocity="${joint_velocity}"/>
+<parent link="${prefix}link3"/>
+<child link="${prefix}${flange_link}"/>
+<origin xyz="-0.2064 0 0.03056" rpy="0 0 ${-pi/2}"/>
+</joint>
+</xacro:macro>
+</robot>

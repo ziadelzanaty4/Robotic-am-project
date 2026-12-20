@@ -1,0 +1,16 @@
+# ONE place for the real-arm calibration.  Edit, then:  cd ~/team11_ws && colcon build --packages-select myarm_writer
+# Numbers must be written with a decimal point (90.0, not 90).
+serial_bridge:
+  ros__parameters:
+    # servo_angle = zero_deg + sign * degrees(joint_angle)      order: joint1(servo 6) joint2(5) joint3(4) joint4(3) joint5(2)
+    zero_deg: [0.0, 0.0, 0.0, 0.0, 0.0]     # servo angle when the real arm is in the URDF zero pose
+    sign:     [1.0, 1.0, 1.0, 1.0, 1.0]         # -1.0 if that servo turns the opposite way to the RViz arm
+    servo_min: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]   # safety limits per servo 1..6 (deg): narrow them so the arm cannot crash
+    servo_max: [180.0, 180.0, 180.0, 180.0, 180.0, 180.0]
+    grip_open_rad: -0.2                         # joint_gear1 value for open / closed (matches config.py)
+    grip_close_rad: 0.6
+    grip_open_deg: 0.0                        # servo 1 angle fully open  <- find with tools/servo_tool.py
+    grip_close_deg: 60.0                        # servo 1 angle closed on the pen (touching, not crushing)
+    first_move_speed: 25.0                      # deg/s for the first move to the zero pose
+    speed: 120.0                                # max deg/s afterwards (the arm follows RViz smoothly)
+    rate_hz: 30.0                               # how often joint angles are sent
