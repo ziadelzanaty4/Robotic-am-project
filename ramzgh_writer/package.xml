@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ramzgh_writer</name>
+  <version>0.1.0</version>
+  <description>Write RAMZGH with an Arduino + PCA9685 arm</description>
+  <maintainer email="user@example.com">ahmed</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>my_robot_moveit_config</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

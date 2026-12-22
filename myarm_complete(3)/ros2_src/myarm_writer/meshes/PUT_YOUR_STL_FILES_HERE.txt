@@ -1,1 +1,0 @@
-Copy base_link.STL gear1_arm.STL gear1_finger.STL gear2_arm.STL gear2_finger.STL gripperbase.STL link1..link4.STL pin1.STL pin2.STL here (from your SolidWorks export meshes folder).

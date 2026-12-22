@@ -1,7 +1,9 @@
-# Default initial positions for myarm_280's ros2_control fake system
+# Default initial positions for the 5-DOF arm's ros2_control system (all zeros)
 
 initial_positions:
-  gripper_controller: 0
-  link1_to_link2: 0
-  link2_to_link3: 0
-  link3_to_link6_flange: 0
+  joint1: 0.0
+  joint2: 0.0
+  joint3: 0.0
+  joint4: 0.0
+  joint5: 0.0
+  joint_gear1: 0.0

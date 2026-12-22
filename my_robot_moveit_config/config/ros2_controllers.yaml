@@ -17,9 +17,11 @@ controller_manager:
 arm_controller:
   ros__parameters:
     joints:
-      - link1_to_link2
-      - link2_to_link3
-      - link3_to_link6_flange
+      - joint1
+      - joint2
+      - joint3
+      - joint4
+      - joint5
     command_interfaces:
       - position
     state_interfaces:
@@ -29,7 +31,7 @@ arm_controller:
 gripper_controller:
   ros__parameters:
     joints:
-      - gripper_controller
+      - joint_gear1
     command_interfaces:
       - position
     state_interfaces:

@@ -1,13 +1,42 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="myarm_280">
     <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <!-- Pen tip offset in gripperbase frame (metres). Adjust to match your mounted pen. -->
+    <xacro:arg name="pen_x" default="0.050" />
+    <xacro:arg name="pen_y" default="0.030" />
+    <xacro:arg name="pen_z" default="-0.090" />
 
-    <!-- Import myarm_280 urdf file -->
-    <xacro:include filename="$(find myarm_description)/urdf/robots/myarm_280_urdf.xacro" />
+    <!-- World frame -->
+    <link name="world"/>
+    <joint name="virtual_joint" type="fixed">
+        <parent link="world"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Import 5-DOF myarm_description URDF (uses existing .STL meshes) -->
+    <xacro:include filename="$(find myarm_description)/urdf/robots/myarm_description.urdf" />
+
+    <!-- Pen tip frame (tip of the pen held vertically between the gripper fingers) -->
+    <link name="pen_tip">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <sphere radius="0.002"/>
+            </geometry>
+            <material name="pen_tip_mat">
+                <color rgba="1 0 0 1"/>
+            </material>
+        </visual>
+    </link>
+    <joint name="pen_tip_joint" type="fixed">
+        <parent link="gripperbase"/>
+        <child link="pen_tip"/>
+        <origin xyz="$(arg pen_x) $(arg pen_y) $(arg pen_z)" rpy="0 0 0"/>
+    </joint>
 
     <!-- Import control_xacro -->
     <xacro:include filename="myarm_280.ros2_control.xacro" />
-
 
     <xacro:myarm_280_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
 
