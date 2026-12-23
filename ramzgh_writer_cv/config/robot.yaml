@@ -1,0 +1,44 @@
+servo_driver:
+  ros__parameters:
+    port: /dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_24238313635351910130-if00
+    baud: 115200
+    rate_hz: 50.0               # matches 50 Hz PCA9685 PWM refresh (fastest useful rate)
+    mapping_verified: true      # enabled after channel 5..0 step tests
+    arm_joints: [joint1, joint2, joint3, joint4, joint5]
+    arm_servo_index: [5, 4, 3, 2, 1]   # index 5 = servo 6 (base) .. index 1 = servo 2 (wrist). VERIFY
+    gripper_joint: joint_gear1
+    gripper_servo_index: 0             # servo 1 (gripper)
+    home_deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]   # all servos start at 0 deg (matches firmware)
+
+writer:
+  ros__parameters:
+    arm_joints: [joint1, joint2, joint3, joint4, joint5]
+    planning_group: arm
+    base_frame: base_link
+    tip_link: pen_tip           # fixed frame on gripperbase in myarm_280.urdf.xacro
+    pos_tol: 0.001              # max allowed MoveIt FK position error (m)
+    max_tilt_deg: 35.0          # allow 32x42 mm letters (Z/RAMZGH reach ~31 deg at far corner)
+    ik_timeout: 0.05            # MoveIt /compute_ik timeout per waypoint (s)
+    ik_yaw_offset_deg: 45.0     # natural arm plane direction at joint1 = 0 in base_link
+    align_yaw_to_target: true   # keep target pose on the 5-DOF arm's reachable manifold
+    # Paper: origin = bottom-left of the word RAMZGH in base_link
+    # Centered at r=0.275 m along +45 deg (natural forward axis at joint1=0)
+    paper_x: 0.124
+    paper_y: 0.242
+    paper_z: 0.00                # height of the paper surface
+    paper_yaw_deg: -45.0        # writing direction about base Z
+    letter_width: 0.032
+    letter_height: 0.042
+    letter_spacing: 0.009
+    pen_down_z: -0.037          # relative to paper; small negative presses lightly
+    pen_up_z: 0.03
+    write_speed: 0.08           # m/s (fast)
+    travel_speed: 0.15          # m/s (fast)
+    max_joint_speed: 2.5        # rad/s (~143 deg/s, near hobby-servo hardware max)
+    max_joint_jump: 0.35        # rad between consecutive waypoints
+    letter_pause: 0.05
+    corner_pause: 0.02          # minimal dwell for maximum speed
+    pen_settle: 0.02            # minimal settle for maximum speed
+    step: 0.005                 # waypoint spacing (m) — denser points along each stroke
+    table_size: [0.6, 0.6, 0.02]
+    table_gap: 0.004            # table collision box sits this far under the paper

@@ -25,20 +25,20 @@ writer:
     # Centered at r=0.275 m along +45 deg (natural forward axis at joint1=0)
     paper_x: 0.124
     paper_y: 0.242
-    paper_z: 0.0                # height of the paper surface
+    paper_z: 0.00                # height of the paper surface
     paper_yaw_deg: -45.0        # writing direction about base Z
     letter_width: 0.022
     letter_height: 0.032
-    letter_spacing: 0.007
-    pen_down_z: -0.001          # relative to paper; small negative presses lightly
-    pen_up_z: 0.012
+    letter_spacing: 0.009
+    pen_down_z: -0.02          # relative to paper; small negative presses lightly
+    pen_up_z: 0.04
     write_speed: 0.006          # m/s (slower = less shake & sharper hobby-servo lines)
-    travel_speed: 0.015
+    travel_speed: 0.02
     max_joint_speed: 0.25       # rad/s (~14 deg/s, gentle on hobby servos)
     max_joint_jump: 0.35        # rad between consecutive waypoints
-    letter_pause: 0.50
+    letter_pause: 0.750
     corner_pause: 0.25          # dwell at each corner so servos settle before turning
     pen_settle: 0.30            # dwell after pen lowers before moving sideways
-    step: 0.001                 # waypoint spacing (m) — denser points along each stroke
+    step: 0.005                 # waypoint spacing (m) — denser points along each stroke
     table_size: [0.6, 0.6, 0.02]
     table_gap: 0.004            # table collision box sits this far under the paper

@@ -16,7 +16,6 @@ SHAPES = {
     'square': [[(0, 0), (1, 0), (1, 1), (0, 1), (0, 0)]],
 }
 
-
 def strokes(text, w, h, gap):
     """Return [(letter_number, [(x, y), ...]), ...] in metres on the paper."""
     if text in SHAPES:
