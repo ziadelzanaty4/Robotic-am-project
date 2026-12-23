@@ -3,7 +3,38 @@ from collections import deque
 import cv2
 import mediapipe as mp
 import math
+import subprocess
 
+DRY_RUN = True   # True = only plan, the arm does not move. Set False to draw.
+
+arm_process = None
+
+
+def get_config_path():
+    prefix = subprocess.check_output(
+        ["ros2", "pkg", "prefix", "ramzgh_writer"], text=True
+    ).strip()
+    return prefix + "/share/ramzgh_writer/config/robot.yaml"
+
+
+CONFIG_FILE = get_config_path()
+
+
+def arm_is_busy():
+    return arm_process is not None and arm_process.poll() is None
+
+
+def send_to_arm(text):
+    global arm_process
+
+    execute = "false" if DRY_RUN else "true"
+
+    arm_process = subprocess.Popen([
+        "ros2", "run", "ramzgh_writer", "writer",
+        "--ros-args", "--params-file", CONFIG_FILE,
+        "-p", f"execute:={execute}",
+        "-p", f"text:={text}",
+    ])
 
 # -------------------- MediaPipe Setup --------------------
 
@@ -322,11 +353,18 @@ while cap.isOpened():
                 # CONFIRM
                 if control_gesture == "CONFIRM" and letter_buffer:
 
-                    confirmed_text = "".join(letter_buffer)
+                    if arm_is_busy():
+                        print("Arm is still drawing, wait until it finishes")
 
-                    print(
-                        f"Sequence confirmed: {confirmed_text}"
-                    )
+                    else:
+                        confirmed_text = "".join(letter_buffer)
+
+                        print(f"Sequence confirmed: {confirmed_text}")
+
+                        send_to_arm(confirmed_text)
+
+                        letter_buffer.clear()
+                        last_accepted = None
 
                 # DELETE LAST LETTER
                 elif control_gesture == "DELETE":
@@ -527,7 +565,20 @@ while cap.isOpened():
         (0, 255, 255),
         2
     )
+    if arm_is_busy():
+        arm_status = "ARM: DRAWING..."
+    else:
+        arm_status = "ARM: ready"
 
+    cv2.putText(
+        frame,
+        arm_status,
+        (20, 270),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.7,
+        (0, 165, 255),
+        2
+    )
     # -------------------- Display Camera --------------------
     frame_resized=cv2.resize(frame, (1280, 720))
     cv2.imshow("Hand Detection", frame_resized)
@@ -541,3 +592,4 @@ while cap.isOpened():
 cap.release()
 hands.close()
 cv2.destroyAllWindows()
+#gghh
